@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earn India Bot Test</title>
+  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+</head>
+<body style="font-family:Arial;padding:25px">
+  <h2>🇮🇳 Earn India Bot</h2>
+  <h3>Telegram Connection Test</h3>
+
+  <p id="sdk">Checking Telegram SDK...</p>
+  <p id="data">Checking Telegram data...</p>
+  <p id="user">Checking user information...</p>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+
+    document.getElementById("sdk").textContent =
+      "Telegram SDK: " + (tg ? "Detected" : "Not detected");
+
+    if (tg) {
+      tg.ready();
+      tg.expand();
+
+      document.getElementById("data").textContent =
+        "Telegram initData: " +
+        (tg.initData ? "Available" : "Missing");
+
+      document.getElementById("user").textContent =
+        "Telegram user: " +
+        (tg.initDataUnsafe && tg.initDataUnsafe.user
+          ? "Received"
+          : "Not received");
+    }
+  </script>
+</body>
+</html>
